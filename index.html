@@ -5452,11 +5452,11 @@
       var gi = BY[id].groups.length;
       BY[id].groups.push(["For deeper analysis", NEWT[id].map(function (t, i) { NOTES[id + ":" + gi + ":" + i] = [t[1], t[2], ""]; return t[0]; })]);
     });
-    var CFAA = { id: "cfa", name: "CFA Level I", c: "--c8", i: 7, cx: 0, cy: 540, ids: [] };
+    var CFAA = { id: "cfa", name: "CFA Level I", c: "--c8", i: 7, cx: -640, cy: 0, ids: [] };
     var CFAN = [["c01", "Quantitative methods", "CFA Quant", "CFA Level I, 2026 exam weight 6–9%. Changed for 2027: this topic is reorganised, weighs more (reported 11–14%) and adds a module on data science, AI and large language models that your 2026 books do not have.", ["1. Rates and returns", "2. Time value of money", "3. Statistical measures of asset returns", "4. Probability trees and conditional expectations", "5. Portfolio mathematics", "6. Simulation methods", "7. Estimation and inference", "8. Hypothesis testing", "9. Tests of independence", "10. Simple linear regression", "11. Big data techniques"]], ["c02", "Economics", "Economics", "CFA Level I, 2026 exam weight 6–9%.", ["12. The firm and market structures", "13. Business cycles", "14. Fiscal policy", "15. Monetary policy", "16. Geopolitics", "17. International trade", "18. Capital flows and the FX market", "19. Exchange rate calculations"]], ["c03", "Corporate issuers", "Issuers", "CFA Level I, 2026 exam weight 6–9%. Reported to be renamed Corporate Finance for 2027.", ["20. Organizational forms and ownership", "21. Investors and other stakeholders", "22. Corporate governance", "23. Working capital and liquidity", "24. Capital investments and allocation", "25. Capital structure", "26. Business models"]], ["c04", "Financial statement analysis", "CFA FSA", "CFA Level I, 2026 exam weight 11–14%.", ["27. Introduction to financial statement analysis", "28. Analyzing income statements", "29. Analyzing balance sheets", "30. Statements of cash flows I", "31. Statements of cash flows II", "32. Inventories", "33. Long-term assets", "34. Long-term liabilities and equity", "35. Income taxes", "36. Financial reporting quality", "37. Financial analysis techniques", "38. Financial statement modeling"]], ["c05", "Equity investments", "Equity", "CFA Level I, 2026 exam weight 11–14%. Changed for 2027: heavily revised around forecasting and valuation. Your 2026 books do not cover the new material.", ["39. Market organization and structure", "40. Security market indexes", "41. Market efficiency", "42. Equity securities", "43. Company analysis: past and present", "44. Industry and competitive analysis", "45. Company analysis: forecasting", "46. Equity valuation"]], ["c06", "Fixed income", "Fixed Inc.", "CFA Level I, 2026 exam weight 11–14%.", ["47. Fixed-income instrument features", "48. Cash flows and bond types", "49. Issuance and trading", "50. Markets for corporate issuers", "51. Markets for government issuers", "52. Bond prices and yields", "53. Yield and spread: fixed-rate", "54. Yield and spread: floating-rate", "55. Spot, par and forward curves", "56. Interest rate risk and return", "57. Duration", "58. Convexity and portfolio properties", "59. Curve-based and empirical risk measures", "60. Credit risk", "61. Government credit analysis", "62. Corporate credit analysis", "63. Securitization", "64. Asset-backed securities", "65. Mortgage-backed securities"]], ["c07", "Derivatives", "Derivatives", "CFA Level I, 2026 exam weight 5–8%.", ["66. Derivative market features", "67. Forwards, futures, swaps and options", "68. Derivative benefits, risks and uses", "69. Arbitrage, replication and carry", "70. Forward pricing and valuation", "71. Futures pricing and valuation", "72. Swap pricing and valuation", "73. Option pricing and valuation", "74. Put-call parity", "75. One-period binomial model"]], ["c08", "Alternative investments", "Alternatives", "CFA Level I, 2026 exam weight 7–10%.", ["76. Alternative investment structures", "77. Alternative performance and returns", "78. Private equity and debt", "79. Real estate and infrastructure", "80. Natural resources", "81. Hedge funds", "82. Digital assets"]], ["c09", "Portfolio management", "Portfolio", "CFA Level I, 2026 exam weight 8–12%.", ["83. Portfolio risk and return I", "84. Portfolio risk and return II", "85. Portfolio management overview", "86. Portfolio planning and construction", "87. Behavioral biases", "88. Risk management"]], ["c10", "Ethical and professional standards", "Ethics", "CFA Level I, 2026 exam weight 15–20%. Changed for 2027: updated to the Standards of Practice Handbook, 12th edition. Check Ethics against 2027 material.", ["89. Ethics and trust", "90. Code and Standards", "91. Guidance for Standards I-VII", "92. GIPS", "93. Ethics application"]]].map(function (d, j) {
       var nd = N(d[0], "C" + (j + 1), d[1], d[2], 2, 4, d[3], [["Modules (2026 curriculum)", d[4]]], "A one-page summary of this topic from memory, then every practice question answered without notes.", []);
       var t = -Math.PI / 2 + (j * 2 * Math.PI) / 10;
-      nd.x = CFAA.cx + Math.cos(t) * 190; nd.y = CFAA.cy + Math.sin(t) * 190; nd.area = CFAA; nd.cfa = true;
+      nd.x = CFAA.cx + Math.cos(t) * 205; nd.y = CFAA.cy + Math.sin(t) * 205; nd.area = CFAA; nd.cfa = true;
       CFAA.ids.push(nd.id); BY[nd.id] = nd;
       return nd;
     });
@@ -5752,10 +5752,10 @@
     });
 
     /* ---------- layout ---------- */
-    var R = 540,
+    var R = 640,
       RC = 104;
     AREAS.forEach(function (a, i) {
-      var ang = ((-90 + ((i < 4 ? i : i + 1) * 360) / (AREAS.length + 1)) * Math.PI) / 180;
+      var ang = ((-90 + ((i < 4 ? i : i === 5 ? 4 : i === 6 ? 7 : i + 1) * 360) / (AREAS.length + 1)) * Math.PI) / 180;
       a.cx = Math.cos(ang) * R;
       a.cy = Math.sin(ang) * R;
       a.i = i;
@@ -5768,7 +5768,7 @@
           nd.y = a.cy;
         } else {
           var t = -Math.PI / 2 + (j * 2 * Math.PI) / n;
-          var rr = n > 4 ? RC + 26 : RC;
+          var rr = n > 4 ? RC + 14 : RC;
           nd.x = a.cx + Math.cos(t) * rr;
           nd.y = a.cy + Math.sin(t) * rr;
         }
@@ -6258,7 +6258,7 @@
       var availW = r.width - rw,
         topPad = desk ? 60 : 96,
         availH = r.height - topPad - (desk ? 10 : 50);
-      var k = Math.min(availW / 1580, (availH - 90) / 1580);
+      var k = Math.min(availW / 1760, (availH - 90) / 1760);
       if (!desk) k = Math.max(k, 0.36);
       k = Math.max(0.28, k);
       return { x: availW / 2, y: topPad + (availH - 90) / 2, k: k };
@@ -8452,7 +8452,7 @@
         bot = cssPx("--peek") + tabPx() + 18,
         aw = r.width - 24,
         ah = Math.max(200, r.height - top - bot),
-        k = Math.max(0.24, Math.min(aw / 1580, ah / 1580));
+        k = Math.max(0.22, Math.min(aw / 1760, ah / 1760));
       return { x: r.width / 2, y: top + ah / 2, k: k };
     }
     function mobileFocus() {
@@ -11550,7 +11550,7 @@
     })();
     function mmShown() {
       var on = S.cfg.mm;
-      if (on === undefined) on = window.innerWidth > 860;
+      if (on === undefined) on = false;
       return !!on;
     }
     function mmSync() {
